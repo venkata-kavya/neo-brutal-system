@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@200,400,700,600,500&f[]=space-mono@400,700&display=swap");
+
+/* FORCE REMOVE NATIVE CURSOR EVERYWHERE */
+* {
+  cursor: none !important;
+}
+
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 16px;
+}
+::-webkit-scrollbar-track {
+  background: #fffdf5;
+  border-left: 2px solid #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #ff3333;
+  border: 2px solid #000;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3357ff;
+}
+
+/* Utilities */
+.font-clash {
+  font-family: "Clash Display", sans-serif;
+}
+.font-mono {
+  font-family: "Space Mono", monospace;
+}
+.brutal-shadow {
+  box-shadow: 6px 6px 0px 0px #000000;
+}
+.brutal-shadow-sm {
+  box-shadow: 4px 4px 0px 0px #000000;
+}
+
+.glitch-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    #fff 10px,
+    #fff 12px
+  );
+  opacity: 0.1;
+}
+
+.brutal-border {
+  border: 2px solid #000000;
+}
+.brutal-border-thick {
+  border: 4px solid #000000;
+}
+
+.bg-grid {
+  background-size: 40px 40px;
+  background-image: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.1) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+}
+
+.brutal-card-hover {
+  transition: all 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.brutal-card-hover:hover {
+  transform: translate(-8px, -8px);
+  box-shadow: 12px 12px 0px 0px #000;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
